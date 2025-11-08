@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Pickup – E-Kachra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <style>
+    /* HERO FORM PAGE */
+    .form-hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1542601098-3adb3baeb5ec?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    .header-form {
+      text-align: center;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+    .header-form a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+    .header-form a:hover {
+      transform: translateX(-5px);
+    }
+    .header-form h1 {
+      font-size: 2.5rem;
+      margin: 0.5rem 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .form-card {
+      background: white;
+      color: #333;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      max-width: 500px;
+      width: 100%;
+      z-index: 1;
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .logo-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--green);
+      box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
+      margin: -6rem auto 1rem;
+      display: block;
+      background: white;
+      padding: 8px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #eee;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+    .progress {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 4px;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 1.1rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: #f8f9fa;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--green);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2);
+      transform: scale(1.02);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .icon-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .submit-btn {
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 2rem;
+      box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .submit-btn:hover {
+      background: #27ae60;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(46, 204, 113, 0.5);
+    }
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    .eco-tip {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #666;
+      font-style: italic;
+    }
+    .required-star {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-hero">
+    <div class="header-form">
+      <a href="{{ url_for('index') }}">← Back to Home</a> <br>
+      <h1 style="color: white;">Schedule Free Pickup</h1>
+      <br><br>
+    </div>
+    <br><BR>
+    <div class="form-card">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="E-Kachra Logo" class="logo-circle">
+      
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <form method="POST" id="pickup-form">
+        <div class="form-group">
+          <label class="icon-label">👤 Full Name <span class="required-star">*</span></label>
+          <input type="text" name="name" required placeholder="John Doe" />
+        </div>
+
+        <div class="form-group">
+          <label class="icon-label">📱 Phone <span class="required-star">*</span></label>
+          <input type="tel" name="phone" required placeholder="+91 98765 43210" />
+        </div>
+
+        <div class="form-group">
+          <label class="icon-label">🏠 Full Address <span class="required-star">*</span></label>
+          <textarea name="address" rows="3" required placeholder="123 Green Street, Mumbai..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="icon-label">🔌 E-Waste Type <span class="required-star">*</span></label>
+          <select name="item_type" required>
+            <option value="">Select type...</option>
+            <option>📱 Mobile Phones</option>
+            <option>💻 Laptops</option>
+            <option>🔌 Chargers & Cables</option>
+            <option>🔋 Batteries</option>
+            <option>🖥️ Desktop PCs</option>
+            <option>🖥️ Monitors</option>
+            <option>🛠️ Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="icon-label">📦 Approx. Quantity</label>
+          <input type="text" name="quantity" placeholder="e.g. 5 phones, 1 laptop" />
+        </div>
+
+        <div class="form-group">
+          <label class="icon-label">📝 Notes (optional)</label>
+          <textarea name="notes" rows="2" placeholder="Any special instructions..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          🚀 Submit Pickup Request
+        </button>
+      </form>
+
+      <p class="eco-tip">
+        🌿 Every pickup prevents 10kg of toxic waste from landfills!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Progress bar animation
+    const form = document.getElementById('pickup-form');
+    const progress = document.getElementById('progress');
+    const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+    
+    function updateProgress() {
+      const filled = Array.from(inputs).filter(i => i.value.trim() !== '').length;
+      const percent = (filled / inputs.length) * 100;
+      progress.style.width = percent + '%';
+    }
+    
+    inputs.forEach(input => {
+      input.addEventListener('input', updateProgress);
+      input.addEventListener('change', updateProgress);
+    });
+    
+    // Initial check
+    updateProgress();
+  </script>
+  
+</body>
+</html>

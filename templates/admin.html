@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – E-Kachra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" /> <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <style>
+    :root {
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --blue: #3498db;
+      --gray: #666;
+    }
+    body { background: #f4f6f9; padding: 1rem; font-family: 'Poppins', sans-serif; }
+    .admin-header {
+      text-align: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+    }
+    .logo-circle { 
+      width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--green); 
+      object-fit: cover; display: block; margin: 0 auto 1rem;
+    }
+    .tabs {
+      display: flex;
+      background: white;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      background: none;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      color: var(--gray);
+    }
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 2rem;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .tab-content.active {
+      display: block;
+    }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 1rem; 
+    }
+    th, td { 
+      padding: 1rem; 
+      text-align: left; 
+      border-bottom: 1px solid #eee; 
+    }
+    th { 
+      background: var(--green); 
+      color: white; 
+    }
+    tr:hover { 
+      background: #f8f9fa; 
+    }
+    .btn-small { 
+      padding: 8px 16px; 
+      font-size: 0.9rem; 
+      border-radius: 8px; 
+      text-decoration: none; 
+      margin: 2px; 
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-cancel { 
+      background: var(--red); 
+      color: white; 
+    }
+    .btn-cancel:hover { 
+      background: #c0392b; 
+    }
+    .btn-assign { 
+      background: var(--blue); 
+      color: white; 
+    }
+    .btn-assign:hover { 
+      background: #2980b9; 
+    }
+    .status-pending { color: var(--green); font-weight: 600; }
+    .status-assigned { color: var(--blue); font-weight: 600; }
+    .status-cancelled { color: var(--red); font-weight: 600; }
+    .form-group { 
+      margin-bottom: 1rem; 
+    }
+    .form-group label { 
+      display: block; 
+      font-weight: 600; 
+      margin-bottom: 0.5rem; 
+    }
+    .form-group input, .form-group select { 
+      width: 100%; 
+      padding: 10px; 
+      border: 1px solid #ddd; 
+      border-radius: 8px; 
+    }
+    .no-data { 
+      text-align: center; 
+      padding: 3rem; 
+      color: var(--gray); 
+    }
+    .assign-form {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" class="logo-circle" alt="Logo">
+    <h1>Admin Dashboard</h1>
+    <p>Logged in as: <strong>{{ session['email'] }}</strong> | 
+      <a href="{{ url_for('index') }}" class="btn secondary btn-small">← Back to Home</a>
+      <a href="{{ url_for('logout') }}" class="btn secondary btn-small">Logout</a>
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="pickups">Pickups</button>
+    <button class="tab-btn" data-tab="users">Users</button>
+    <button class="tab-btn" data-tab="pickers">Pickers</button>
+    <button class="tab-btn" data-tab="cancels">Cancel Requests ({{ cancel_requests|length }})</button>
+  </div>
+
+  <!-- PICKUPS TAB -->
+  <div id="pickups" class="tab-content active">
+    <h2>Manage Pickups ({{ pickups|length }})</h2>
+    {% if pickups|length == 0 %}
+      <div class="no-data">No pickups yet. All clear! 🎉</div>
+    {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>User</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Items</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pickups %}
+          <tr>
+            <td>{{ p.created_at.strftime('%b %d, %Y') }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.phone }}</td>
+            <td>{{ p.address[:50] }}...</td>
+            <td>{{ p.item_type }} {% if p.quantity %}({{ p.quantity }}){% endif %}</td>
+            <td>
+              <span class="status-{{ (p.status or 'pending')|lower }}">
+                {{ (p.status or 'pending')|capitalize }}
+              </span>
+            </td>
+            <td>
+              <a href="{{ url_for('cancel_pickup', pickup_id=p.id) }}" 
+                 class="btn-small btn-cancel" 
+                 onclick="return confirm('Cancel this pickup?')">
+                Cancel
+              </a>
+              <form method="POST" 
+                    action="{{ url_for('assign_pickup', pickup_id=p.id) }}" 
+                    class="assign-form">
+                <select name="picker_id">
+                  <option value="">Assign Picker</option>
+                  {% for picker in pickers %}
+                  <option value="{{ picker.id }}" 
+                          {% if p.assigned_to == picker.id %}selected{% endif %}>
+                    {{ picker.name }}
+                  </option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn-small btn-assign">Assign</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <!-- USERS TAB -->
+  <div id="users" class="tab-content">
+    <h2>Manage Users</h2>
+    <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+      <form method="POST" action="{{ url_for('add_user') }}">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone">
+        </div>
+        <button type="submit" class="btn-small" style="background: var(--green);">Add User</button>
+      </form>
+    </div>
+    {% if users|length == 0 %}
+      <div class="no-data">No users added manually.</div>
+    {% else %}
+      <table>
+        <thead>
+          <tr><th>Email</th><th>Name</th><th>Phone</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.email }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.phone or '-' }}</td>
+            <td>
+              <button class="btn-small edit-user-btn" data-email="{{ u.email }}">Edit</button>
+              <a href="{{ url_for('remove_user', email=u.email) }}" 
+                 class="btn-small btn-cancel" 
+                 onclick="return confirm('Remove user?')">Remove</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <!-- PICKERS TAB -->
+  <div id="pickers" class="tab-content">
+    <h2>Manage Pickers</h2>
+    <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+      <form method="POST" action="{{ url_for('add_picker') }}">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label>Salary (₹)</label>
+          <input type="number" name="salary" step="0.01" placeholder="0.00">
+        </div>
+        <button type="submit" class="btn-small" style="background: var(--green);">Add Picker</button>
+      </form>
+    </div>
+    {% if pickers|length == 0 %}
+      <div class="no-data">No pickers added yet.</div>
+    {% else %}
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Phone</th><th>Salary</th><th>Assigned</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for p in pickers %}
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.phone }}</td>
+            <td>₹{{ p.salary|round(2) }}</td>
+            <td>{{ p.assigned_count or 0 }}</td>
+            <th>Proof</th>
+            <td>
+              {% if p.photo_path %}
+              <a href="{{ url_for('uploaded_file', filename=p.photo_path) }}" target="_blank">View Photo</a>
+              {% else %}
+                -
+               {% endif %}
+              </td>
+              <th>ID</th>
+              <th>Password</th>
+                ...
+              <td><code>{{ p.picker_id }}</code></td>
+              <td>{{ p.phone }}</td>
+            <td>
+              <button class="btn-small edit-picker-btn" data-id="{{ p.id }}">Edit Salary</button>
+              <a href="{{ url_for('remove_picker', picker_id=p.id) }}" 
+                 class="btn-small btn-cancel" 
+                 onclick="return confirm('Remove picker?')">Remove</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+  <div id="cancels" class="tab-content">
+  <h2>Pending Cancel Requests</h2>
+  {% if cancel_requests|length == 0 %}
+    <p>No requests. All good! ✅</p>
+  {% else %}
+    <table>
+      <thead><tr><th>User</th><th>Pickup</th><th>Reason</th><th>Requested</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for cr in cancel_requests %}
+        <tr>
+          <td>{{ cr.user_email }}</td>
+          <td>#{{ cr.pickup_id }}</td>
+          <td>{{ cr.reason }}</td>
+          <td>{{ cr.requested_at.strftime('%b %d, %I:%M %p') }}</td>
+          <td>
+            <a href="{{ url_for('approve_cancel', request_id=cr.id) }}" class="btn-small btn-cancel">Approve (-30 pts)</a>
+            <a href="{{ url_for('reject_cancel', request_id=cr.id) }}" class="btn-small btn-assign">Reject</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+  <!-- HIDDEN DATA -->
+  <script type="text/data" id="users-data">{{ users | tojson }}</script>
+
+  <script>
+    // TABS
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    // EDIT USER
+    const usersJSON = document.getElementById('users-data').textContent;
+    const users = JSON.parse(usersJSON);
+    document.querySelectorAll('.edit-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const email = btn.dataset.email;
+        const user = users.find(u => u.email === email);
+        if (!user) return;
+        const name = prompt('New name:', user.name);
+        const phone = prompt('New phone:', user.phone || '');
+        if (name !== null) {
+          fetch('{{ url_for("edit_user") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone || '')}`
+          }).then(() => location.reload());
+        }
+      });
+    });
+
+    // EDIT PICKER
+    document.querySelectorAll('.edit-picker-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const salary = prompt('New salary:', '');
+        if (salary !== null && salary !== '') {
+          fetch('{{ url_for("edit_picker") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `picker_id=${id}&salary=${salary}`
+          }).then(() => location.reload());
+        }
+      });
+    });
+  </script>
+</body>
+</html>

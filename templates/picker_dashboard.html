@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Picker Dashboard – E-Kachra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" /><link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <style>
+    .pickup-card { background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+    .upload-btn { background: var(--green); color: white; padding: 10px 20px; border-radius: 50px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome, {{ session['picker_name'] }}!</h1>
+    <p><strong>ID:</strong> <code>{{ session['picker_login_id'] }}</code></p>
+    <a href="{{ url_for('picker_logout') }}" class="btn secondary">Logout</a>
+  </header>
+
+  <main class="card" style="max-width: 800px; margin: 2rem auto;">
+    <h2>Your Assigned Pickups ({{ pickups|length }})</h2>
+    {% if pickups|length == 0 %}
+      <p>No pickups assigned yet. Check back later!</p>
+    {% else %}
+      {% for p in pickups %}
+      <div class="pickup-card">
+        <strong>{{ p.item_type }} {% if p.quantity %}({{ p.quantity }}){% endif %}</strong><br>
+        <small>User: {{ p.name }} | 📞 {{ p.phone }} | 📍 {{ p.address }}</small><br>
+        <small>Scheduled: {{ p.created_at.strftime('%b %d, %I:%M %p') }}</small>
+        
+        <form method="POST" action="{{ url_for('collect_pickup', pickup_id=p.id) }}" enctype="multipart/form-data" style="margin-top: 1rem;">
+          <input type="file" name="photo" accept="image/*" required>
+          <button type="submit" class="upload-btn">Upload Photo & Confirm Collection</button>
+        </form>
+      </div>
+      {% endfor %}
+    {% endif %}
+  </main>
+</body>
+</html>

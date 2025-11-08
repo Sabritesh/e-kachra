@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Kachra – Responsible E-Waste Disposal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <style>
+    .hero { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; padding: 4rem 2rem; text-align: center; }
+    .hero h1 { font-size: 3rem; margin: 0; }
+    .hero p { font-size: 1.3rem; max-width: 800px; margin: 1rem auto; }
+    .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; padding: 3rem 1rem; background: #f8f9fa; }
+    .feature-card { background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+    .feature-card img { height: 80px; margin-bottom: 1rem; }
+    .stats { text-align: center; padding: 3rem 1rem; background: white; }
+    .stats h2 { color: var(--green); }
+    .stat { font-size: 2.5rem; font-weight: 700; color: var(--green); }
+    .how-it-works { padding: 3rem 1rem; background: #f8f9fa; text-align: center; }
+    .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; }
+    .step { background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); width: 280px; }
+    .step-number { background: var(--green); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto 1rem; }
+  
+    :root { --green: #2ecc71; --orange: #e67e22; }
+  
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--green);
+      object-fit: cover;
+      cursor: pointer;               /* indicate clickable */
+      transition: transform 0.2s;
+    }
+    .logo-circle:hover { transform: scale(1.08); }
+
+    .auth-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .welcome {
+      font-weight: 600;
+      color: var(--green);
+      margin-right: 10px;
+    }
+    .user-login {
+      background: var(--green);
+      color: white;
+    }
+    .picker-btn {
+      background: var(--orange);
+      color: white;
+    }
+    .admin-btn {
+      background: #9b59b6;
+      color: white;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: #95a5a6;
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: var(--orange);
+      color: white;
+      padding: 1.5rem;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .modal-header p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 30px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    .form-group {
+      margin: 1rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .login-submit {
+      width: 100%;
+      background: var(--green);
+      color: white;
+      padding: 14px;
+      font-size: 1.1rem;
+      margin: 1rem;
+    }
+    .modal-footer {
+      padding: 1rem;
+      background: #f8f9fa;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .points-banner { box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3); }
+    .points-banner h2 { margin: 0; font-size: 2rem; }
+
+    /* ---------- LOGO FULL-SCREEN MODAL ---------- */
+    .logo-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      box-sizing: border-box;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .logo-modal img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      animation: zoomIn 0.3s ease-out;
+    }
+    .logo-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo-close:hover { opacity: 0.7; }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes zoomIn { from {transform:scale(0.7);} to {transform:scale(1);} }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo-section">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo" class="logo-circle">
+      <div>
+        <h1>E-Kachra</h1>
+        <p>Turn E-Waste into Green Gold</p>
+      </div>
+    </div>
+
+    <div class="auth-buttons">
+      {% if 'email' in session %}
+        <span class="welcome">Hi, {{ session['email'].split('@')[0] }}!</span>
+        <a href="{{ url_for('index') }}" class="btn">Home</a>
+        <a href="{{ url_for('pickup_form') }}" class="btn">Book Pickup</a>
+        <a href="{{ url_for('logout') }}" class="btn secondary">Logout</a>
+        <div class="points-banner" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white; padding: 0.5rem; border-radius: 16px; text-align: center; margin: 1rem 0;">
+          <h2 style="font-size: smaller;">Your Points: {{ user_points }} </h2>
+        </div>
+       
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn">User Login</a>
+        <button id="picker-login-btn" class="btn">Picker Login</button>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- Logo Full-Screen Modal -->
+  <div id="logo-modal" class="logo-modal">
+    <span class="logo-close">&times;</span>
+    <img id="logo-full" src="" alt="Full-screen logo">
+  </div>
+
+ 
+  <!-- PICKUP HISTORY (Logged In) -->
+  {% if 'email' in session %}
+  <hr style="margin: 2rem 0; border: 1px solid #eee;">
+  <h3 style="text-align: center;">Your Pickup History</h3>
+  {% if pickups|length == 0 %}
+    <p>No active pickups. Book one above!</p>
+  {% else %}
+    <div class="pickup-list" style="text-align: center;">
+      {% for p in pickups %}
+      {% if p.status != 'cancelled' %}
+      <div class="pickup-item" style="text-align: center;">
+        <strong>{{ p.item_type }} {% if p.quantity %}({{ p.quantity }}){% endif %}</strong><br>
+        <small> {{ p.address }} | {{ p.phone }} | {{ p.created_at.strftime('%b %d, %Y') }}</small>
+        
+        <!-- TIMELINE -->
+        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 12px; font-size: 0.9rem;">
+          <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+            <div style="width: 30px; height: 30px; background: var(--green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">✓</div>
+            <div>Scheduled on {{ p.created_at.strftime('%b %d, %I:%M %p') }}</div>
+          </div>
+          
+          {% if p.status in ['assigned', 'collected'] %}
+          <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+            <div style="width: 30px; height: 30px; background: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">✓</div>
+            <div>Assigned to picker</div>
+          </div>
+          {% endif %}
+          
+          {% if p.status == 'collected' %}
+          <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+            <div style="width: 30px; height: 30px; background: var(--green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">✓</div>
+            <div>Collected on {{ p.collected_at.strftime('%b %d, %I:%M %p') }}</div>
+          </div>
+          {% if p.photo_path %}
+          <div style="margin-top: 1rem;">
+            <strong>Proof Photo:</strong><br>
+            <img src="{{ url_for('uploaded_file', filename=p.photo_path) }}" style="max-width: 100%; border-radius: 12px; margin-top: 8px;">
+          </div>
+          {% endif %}
+          {% endif %}
+          
+          {% if p.status not in ['cancelled', 'cancel_pending'] %}
+          <div class="pickup-item">
+            <strong>{{ p.item_type }}</strong><br>
+            Status: <span class="status-{{ p.status }}">{{ p.status|capitalize }}</span>
+
+            {% if p.status == 'pending' %}
+            <form method="POST" action="{{ url_for('cancel_request', pickup_id=p.id) }}" style="margin-top:1rem;">
+              <select name="reason" required>
+                <option value="">Select Reason</option>
+                <option>Changed mind</option>
+                <option>Wrong details</option>
+                <option>Duplicate booking</option>
+                <option>Other</option>
+              </select>
+              <button type="submit" class="btn-small btn-cancel">Request Cancel (-30 pts)</button>
+            </form>
+            {% elif p.status == 'cancel_pending' %}
+            <p style="color: orange;">Cancel requested. Waiting for admin...</p>
+            {% endif %}
+          </div>
+          {% endif %}
+          <div style="border-left: 3px solid #eee; height: 40px; margin-left: 15px;"></div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% endif %}
+
+  <!-- Floating AI Chatbot -->
+  <div id="ai-button" class="ai-float">🤖</div>
+  <div id="ai-panel" class="ai-panel hidden">
+    <div class="ai-header">
+      <span>E-Kachra Assistant</span>
+      <button id="ai-close">×</button>
+    </div>
+    <div id="ai-messages" class="ai-messages"></div>
+    <div style="display:flex; border-top:1px solid #eee; background:white; align-items:stretch;">
+      <input type="text" id="ai-input" placeholder="Ask me anything..." style="flex:1; border:none; padding:14px 16px; font-family:inherit; font-size:14px; outline:none; background:transparent;" />
+      <button id="ai-send" style="background:var(--green); color:white; border:none; padding:0 20px; cursor:pointer; font-weight:bold; font-size:18px; display:flex; align-items:center; justify-content:center;">Send</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // ----- PICKER LOGIN MODAL -----
+    const modal = document.getElementById('picker-modal');
+    const btn = document.getElementById('picker-login-btn');
+    const closeBtn = document.querySelector('.modal .close');
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        modal.style.display = 'flex';
+      });
+    }
+
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // ----- LOGO FULL-SCREEN -----
+    const logoImg   = document.querySelector('.logo-circle');
+    const logoModal = document.getElementById('logo-modal');
+    const fullImg   = document.getElementById('logo-full');
+    const logoClose = document.querySelector('.logo-close');
+
+    logoImg?.addEventListener('click', () => {
+      fullImg.src = logoImg.src;
+      logoModal.style.display = 'flex';
+    });
+
+    logoClose?.addEventListener('click', () => {
+      logoModal.style.display = 'none';
+    });
+
+    logoModal?.addEventListener('click', (e) => {
+      if (e.target === logoModal) {
+        logoModal.style.display = 'none';
+      }
+    });
+
+    // Close with ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && logoModal.style.display === 'flex') {
+        logoModal.style.display = 'none';
+      }
+    });
+  </script>
+
+  <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

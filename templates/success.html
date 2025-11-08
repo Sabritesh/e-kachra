@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Success! – E-Kachra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  
+  <style>
+    /* SUCCESS HERO - NO BOUNCE */
+    .success-hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .success-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1542601098-3adb3baeb5ec?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .success-card {
+      background: white;
+      color: #333;
+      padding: 4rem 3rem;
+      border-radius: 32px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+      max-width: 520px;
+      width: 100%;
+      z-index: 1;
+      animation: scaleIn 1s ease-out; /* ONLY scale-in, NO float */
+      position: relative;
+    }
+    @keyframes scaleIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .checkmark {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 40px rgba(46, 204, 113, 0.6);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 40px rgba(46, 204, 113, 0.6); }
+      50% { box-shadow: 0 0 80px rgba(46, 204, 113, 0.9); }
+      100% { box-shadow: 0 0 40px rgba(46, 204, 113, 0.6); }
+    }
+    .checkmark svg {
+      width: 70px;
+      height: 70px;
+      stroke: white;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: draw 1.5s ease-out forwards 0.5s;
+    }
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+    .success-card h2 {
+      font-size: 2.8rem;
+      color: var(--green);
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .success-card p {
+      font-size: 1.3rem;
+      color: #555;
+      margin: 1rem 0;
+      line-height: 1.6;
+    }
+    .highlight {
+      font-weight: 700;
+      color: var(--green);
+    }
+    .countdown {
+      font-size: 1.5rem;
+      margin: 2rem 0;
+      padding: 1rem;
+      background: #f0f0f0;
+      border-radius: 16px;
+      color: var(--green);
+    }
+    .btn-home, .btn-cert, .share-btn {
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+      transition: all 0.3s ease;
+      margin: 0.8rem;
+    }
+    .btn-home:hover, .btn-cert:hover, .share-btn:hover {
+      background: #27ae60;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(46, 204, 113, 0.5);
+    }
+    .btn-cert {
+      background: #9b59b6;
+    }
+    .btn-cert:hover {
+      background: #8e44ad;
+    }
+    .share-btn {
+      background: #1da1f2;
+    }
+    .share-btn:hover {
+      background: #0d8bd9;
+    }
+    .eco-impact {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      color: #444;
+    }
+    .particles {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="success-hero">
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="particles"></canvas>
+
+    <div class="success-card">
+      <div class="checkmark">
+        <svg viewBox="0 0 100 100">
+          <polyline points="20,50 45,75 80,25" fill="none"/>
+        </svg>
+      </div>
+
+      <h2>Pickup Scheduled!</h2>
+      <p>Congratulations! Your e-waste is on its way to a <span class="highlight">second life</span>.</p>
+      <p>We’ll call you within <strong>24 hours</strong> to confirm collection.</p>
+
+      <div class="countdown">
+        ⏰ Expected Pickup: <strong>Tomorrow, 10AM - 2PM</strong>
+      </div>
+
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="{{ url_for('index') }}" class="btn-home">
+          🏠 Back to Home
+        </a>
+        <a href="#" class="btn-cert" id="download-cert">
+          🏆 Download Certificate
+        </a>
+        <a href="#" class="share-btn" id="share-btn">
+          📤 Share Achievement
+        </a>
+      </div>
+
+      <div class="eco-impact">
+        <strong>🌍 Your Impact:</strong><br>
+        You just prevented <strong>10kg</strong> of toxic waste from landfills!<br>
+        That's equal to saving <strong>5 trees</strong> and <strong>2000 liters</strong> of water.
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti + PDF JS -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+    // CONFETTI
+    function launchConfetti() {
+      const duration = 4 * 1000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2ecc71', '#27ae60', '#ffffff'] });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2ecc71', '#27ae60', '#ffffff'] });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+
+    // DOWNLOAD CERTIFICATE
+    document.getElementById('download-cert').addEventListener('click', (e) => {
+      e.preventDefault();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a4'
+      });
+
+      // Background
+      doc.setFillColor(240, 255, 240);
+      doc.rect(0, 0, 297, 210, 'F');
+
+      // Logo (if you have base64, else text)
+      doc.setFontSize(48);
+      doc.setTextColor(46, 204, 113);
+      doc.text('E-Kachra', 148.5, 40, { align: 'center' });
+
+      // Title
+      doc.setFontSize(28);
+      doc.setTextColor(0, 0, 0);
+      doc.text('Certificate of Responsible Recycling', 148.5, 70, { align: 'center' });
+
+      // Content
+      doc.setFontSize(16);
+      doc.setTextColor(50, 50, 50);
+      doc.text('This certifies that', 148.5, 100, { align: 'center' });
+      doc.setFontSize(20);
+      doc.setTextColor(46, 204, 113);
+      doc.text('{{ session["email"].split("@")[0] | capitalize }}', 148.5, 115, { align: 'center' });
+      doc.setFontSize(16);
+      doc.setTextColor(50, 50, 50);
+      doc.text('has successfully scheduled e-waste pickup', 148.5, 130, { align: 'center' });
+      doc.text('and contributed to a greener planet.', 148.5, 140, { align: 'center' });
+
+      // Impact
+      doc.setFontSize(14);
+      doc.text('Impact: Prevented 10kg toxic waste • Saved 5 trees • 2000L water', 148.5, 160, { align: 'center' });
+
+      // Date
+      doc.setFontSize(12);
+      doc.text(`Date: ${new Date().toLocaleDateString('en-IN')}`, 148.5, 180, { align: 'center' });
+
+      // Border
+      doc.setDrawColor(46, 204, 113);
+      doc.setLineWidth(2);
+      doc.rect(10, 10, 277, 190);
+
+      // Save
+      doc.save('E-Kachra_Certificate.pdf');
+      
+      // Extra confetti on download
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    });
+
+    // SHARE
+    document.getElementById('share-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (navigator.share) {
+        navigator.share({
+          title: 'I recycled with E-Kachra!',
+          text: 'Just scheduled pickup & got my certificate! ♻️',
+          url: window.location.origin
+        });
+      } else {
+        alert('Shared! Spread the green word 🌍');
+      }
+    });
+
+    // Launch on load
+    window.onload = () => {
+      launchConfetti();
+    };
+  </script>
+</body>
+</html>

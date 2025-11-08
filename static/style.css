@@ -1,0 +1,243 @@
+/* Green theme */
+:root {
+  --green: #2ecc71;
+  --light: #f8f9fa;
+  --dark: #333;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+
+/* Make header flex for better alignment */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 1.5rem 1rem;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--green);
+}
+
+header p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+.logo { height: 50px; vertical-align: middle; }
+h1 { display: inline; margin-left: 10px; color: var(--green); }
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  margin: 10px 5px;
+  transition: 0.3s;
+  font-weight: 600;
+}
+.btn:hover { background: #27ae60; transform: translateY(-2px); }
+.btn.secondary { background: #95a5a6; }
+.btn.large { padding: 16px 32px; font-size: 1.1rem; }
+.btn.google { background: #4285f4; }
+
+.card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.form-card label { display: block; text-align: left; margin: 15px 0 5px; font-weight: 600; }
+.form-card input,
+.form-card textarea,
+.form-card select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.center { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+/* Floating AI */
+.ai-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: var(--green);
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+.ai-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+}
+.ai-header {
+  padding: 12px;
+  background: var(--green);
+  color: white;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+#ai-close { background:none; border:none; color:white; font-size:20px; cursor:pointer; }
+.ai-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+.ai-messages .msg {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 80%;
+}
+.ai-messages .user { background: #e0f7fa; align-self: flex-end; margin-left: auto; }
+.ai-messages .bot { background: #f0f0f0; }
+#ai-input {
+  padding: 12px;
+  border: none;
+  border-top: 1px solid #eee;
+  font-family: inherit;
+}
+.hidden { display: none; }
+.pickup-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pickup-item {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  border-left: 4px solid var(--green);
+}
+.pickup-item small {
+  color: #666;
+  font-size: 0.85rem;
+}
+#ai-send {
+  border-radius: 0 0 16px 0 !important;
+  transition: 0.2s;
+}
+#ai-send:hover {
+  background: #27ae60 !important;
+}
+#ai-send:active {
+  transform: scale(0.95);
+}
+.login-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+
+.btn.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+}
+
+.btn.google:hover {
+  background: #3367d6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+}
+/* BIG CIRCULAR LOGO */
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-circle:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+/* ---------- LOGO FULL-SCREEN MODAL ---------- */
+.logo-modal {
+  display: none;                     /* hidden by default */
+  position: fixed;
+  z-index: 10000;
+  left: 0; top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  animation: fadeIn 0.25s ease-out;
+}
+.logo-modal img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  animation: zoomIn 0.3s ease-out;
+}
+.logo-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+.logo-close:hover { opacity: 0.7; }
+
+/* simple fade/zoom keyframes */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes zoomIn { from {transform:scale(0.7);} to {transform:scale(1);} }

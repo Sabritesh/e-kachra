@@ -1,0 +1,54 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | E-Kachra</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script defer src="/static/js/script.js"></script>
+</head>
+<body>
+
+  {% include 'partials/nav.html' %}
+
+  <section class="dashboard-section">
+    <h2>Welcome Back, <span id="userName">Eco Warrior 🌿</span></h2>
+    <p class="dashboard-subtext">Here are your recent pickup requests:</p>
+
+    <div class="pickup-list" id="pickupList">
+      {% if pickups %}
+        {% for pickup in pickups %}
+          <div class="pickup-card">
+            <h3>{{ pickup.item_type | title }}</h3>
+            <p><strong>Address:</strong> {{ pickup.address }}</p>
+            <p><strong>Date:</strong> {{ pickup.created_at.strftime('%d %B %Y') }}</p>
+            <p><strong>Status:</strong> {{ pickup.status }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-pickups">No pickups yet. Start by scheduling one!</p>
+      {% endif %}
+    </div>
+
+    <a href="/pickup_form" class="btn-primary">Schedule New Pickup</a>
+  </section>
+
+  <footer>
+    <p>© 2025 E-Kachra | Reviving Your Electronic Gadgets</p>
+  </footer>
+
+  <!-- Floating Mascot Chatbot -->
+  <div id="chatbot">
+    <img src="/static/assets/mascot.png" id="botButton" alt="E-Kachu Mascot">
+    <div id="chatWindow">
+      <div id="chatBox"></div>
+      <div class="chatInput">
+        <input type="text" id="userInput" placeholder="Ask E-Kachu...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

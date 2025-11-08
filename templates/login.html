@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – E-Kachra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}"> 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  
+  <style>
+    /* FULL HERO LOGIN */
+    .login-hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: white;
+      text-align: center;
+    }
+    .login-card {
+      background: white;
+      color: #333;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      max-width: 420px;
+      width: 100%;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .logo-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid white;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      margin-bottom: 1.5rem;
+    }
+    .login-card h2 {
+      font-size: 2.2rem;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    .login-card p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+    .btn.google {
+      background: #4285f4;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 16px 32px;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto;
+    }
+    .btn.google:hover {
+      background: #3367d6;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(66, 133, 244, 0.5);
+    }
+    .btn.google:active {
+      transform: translateY(0);
+    }
+    .perks {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #666;
+    }
+    .perks li {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .eco-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1542601098-3adb3baeb5ec?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Eco Background -->
+  <div class="eco-bg"></div>
+
+  <div class="login-hero">
+    <div class="login-card">
+      <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="E-Kachra Logo" class="logo-circle">
+      <h2>Welcome Back!</h2>
+      <p>Login to book pickups, track rewards, and save the planet 🌍</p>
+
+      <button id="google-login" class="btn google large">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="height: 24px;">
+        Continue with Google
+      </button>
+
+      <div class="perks">
+        <p><strong>Why Login?</strong></p>
+        <ul style="list-style: none; padding: 0;">
+          <li>✅ Book free doorstep pickup</li>
+          <li>✅ Track your recycling history</li>
+          <li>✅ Earn E-Points & rewards</li>
+          <li>✅ Join 500+ eco-warriors</li>
+        </ul>
+      </div>
+
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: #999;">
+        Or use email <em>(coming soon)</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- Firebase Script -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCH74FGMig5wszc45szcJMeOHG9-fp1QP4",
+      authDomain: "e-kachra-bbf53.firebaseapp.com",
+      projectId: "e-kachra-bbf53",
+      storageBucket: "e-kachra-bbf53.firebasestorage.app",
+      messagingSenderId: "663828765445",
+      appId: "1:663828765445:web:fa2fa17aa6ee87018f756c",
+      measurementId: "G-7P3JW0ZM0K"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    document.getElementById('google-login').addEventListener('click', () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      firebase.auth().signInWithPopup(provider)
+        .then((result) => result.user.getIdToken())
+        .then((idToken) => {
+          const url = `/auth?token=${encodeURIComponent(idToken)}`;
+          window.location.href = url;
+        })
+        .catch((error) => {
+          alert('Login failed: ' + error.message);
+          console.error(error);
+        });
+    });
+  </script>
+</body>
+</html>
