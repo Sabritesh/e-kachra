@@ -1,0 +1,5 @@
+firebase-adminsdk.json
+.env
+__pycache__/
+*.pyc
+uploads/
